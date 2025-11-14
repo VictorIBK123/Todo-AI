@@ -4,7 +4,10 @@ import fs from 'fs';
 import path from 'path'
 import cors from 'cors'
 import { createPartFromUri, createUserContent, GoogleGenAI, } from "@google/genai";
-const ai = new GoogleGenAI({apiKey:"AIzaSyAUONqbcZbmPdATQXoBvNz_Y_Xs7KUW6r4"});
+import dotenv from "dotenv";
+
+dotenv.config();
+const ai = new GoogleGenAI({apiKey:process.env.GEMINI_API});
 const server = express();
 const PORT = process.env.PORT || 3000;
 
